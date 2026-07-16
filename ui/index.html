@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marketplace GenAI Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --bg-deep: #e7e0d2;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #cfc6b6;
+      --accent: #0f6b5c;
+      --accent-soft: #d8ebe6;
+      --card: #faf8f3;
+      --warn: #8a4b12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #fff8ea 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #dceee8 0%, transparent 45%),
+        var(--bg);
+    }
+    main {
+      width: min(920px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+    .brand {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1.05;
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      margin: 0 0 1.75rem;
+      color: var(--muted);
+      max-width: 38rem;
+      font-size: 1.05rem;
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    input[type="search"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      font: inherit;
+      font-size: 1.05rem;
+      outline: none;
+    }
+    input[type="search"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    button {
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #f7fffc;
+      font: inherit;
+      font-weight: 600;
+      padding: 0 1.25rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    select {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 8px;
+      padding: 0.4rem 0.55rem;
+      font: inherit;
+      color: var(--ink);
+    }
+    .status {
+      min-height: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .status.error { color: var(--warn); }
+    .trace {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+    .trace h2 {
+      margin: 0 0 0.55rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.65rem;
+    }
+    .chip {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .trace p { margin: 0.25rem 0; font-size: 0.95rem; }
+    .results { display: grid; gap: 0.7rem; }
+    .result {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.9rem;
+      align-items: start;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 0.95rem 1.05rem;
+    }
+    .rank {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 8px;
+      background: var(--bg-deep);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .result h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .meta { color: var(--muted); font-size: 0.88rem; }
+    .score {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .search-row { grid-template-columns: 1fr; }
+      button { padding: 0.85rem 1rem; }
+      .result { grid-template-columns: auto 1fr; }
+      .score { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="brand">Marketplace GenAI Search</h1>
+    <p class="lede">Hybrid retrieval with query rewrite and cross-encoder rerank — measured on Amazon ESCI.</p>
+
+    <form id="form" class="search-row">
+      <input id="q" type="search" placeholder="Try: wireless earbuds noise cancelling" autocomplete="off" required />
+      <button id="go" type="submit">Search</button>
+    </form>
+
+    <div class="controls">
+      <label>
+        Mode
+        <select id="mode">
+          <option value="full">Full pipeline</option>
+          <option value="hybrid_rerank">Hybrid + rerank</option>
+          <option value="hybrid">Hybrid only</option>
+          <option value="bm25">BM25 only</option>
+        </select>
+      </label>
+      <span id="health">Checking pipeline…</span>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="trace" class="trace" hidden></div>
+    <div id="results" class="results"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById("form");
+    const qEl = document.getElementById("q");
+    const modeEl = document.getElementById("mode");
+    const go = document.getElementById("go");
+    const statusEl = document.getElementById("status");
+    const traceEl = document.getElementById("trace");
+    const resultsEl = document.getElementById("results");
+    const healthEl = document.getElementById("health");
+
+    async function refreshHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        if (data.status === "ok") {
+          healthEl.textContent = `${data.n_products.toLocaleString()} products · dense ${data.dense ? "on" : "off"} · rerank ${data.reranker ? "on" : "off"}`;
+        } else {
+          healthEl.textContent = "Pipeline warming up…";
+        }
+      } catch {
+        healthEl.textContent = "API offline";
+      }
+    }
+    refreshHealth();
+    setInterval(refreshHealth, 5000);
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = qEl.value.trim();
+      if (!q) return;
+      go.disabled = true;
+      statusEl.className = "status";
+      statusEl.textContent = "Searching…";
+      resultsEl.innerHTML = "";
+      traceEl.hidden = true;
+
+      try {
+        const url = new URL("/api/search", window.location.origin);
+        url.searchParams.set("q", q);
+        url.searchParams.set("mode", modeEl.value);
+        url.searchParams.set("top_k", "10");
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Search failed");
+
+        const t = data.trace || {};
+        const stages = (t.stages || []).map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join("");
+        const qu = t.query_understanding || {};
+        traceEl.innerHTML = `
+          <h2>How this search worked</h2>
+          <div class="stages">${stages}</div>
+          <p><strong>Rewritten:</strong> ${escapeHtml(qu.rewritten_query || q)}</p>
+          <p><strong>Latency:</strong> ${escapeHtml(String(t.latency_ms ?? "—"))} ms</p>
+        `;
+        traceEl.hidden = false;
+
+        statusEl.textContent = `${data.results.length} results`;
+        resultsEl.innerHTML = data.results.map((r, i) => `
+          <article class="result">
+            <div class="rank">${i + 1}</div>
+            <div>
+              <h3>${escapeHtml(r.title || r.product_id)}</h3>
+              <div class="meta">${escapeHtml(r.brand || "—")} · ${escapeHtml(r.product_id)}</div>
+            </div>
+            <div class="score">${escapeHtml(String(r.score))}</div>
+          </article>
+        `).join("");
+      } catch (err) {
+        statusEl.className = "status error";
+        statusEl.textContent = err.message || String(err);
+      } finally {
+        go.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

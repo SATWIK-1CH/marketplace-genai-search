@@ -1,0 +1,3 @@
+# Marketplace GenAI Search — results
+#
+# Run `python -m src.eval.evaluate` after data prep to generate baseline.md

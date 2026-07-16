@@ -1,0 +1,23 @@
+{
+  "name": "full_pipeline",
+  "timestamp": "2026-07-16T19:54:35.550660+00:00",
+  "metrics": {
+    "ndcg@10": 0.7275497036624903,
+    "mrr@10": 0.871852376455776,
+    "recall@50": 0.864912093577636,
+    "map@10": 0.5473805339282036
+  },
+  "extra": {
+    "top_k": 50,
+    "n_queries": 353,
+    "n_judgments": 5007,
+    "qu_backend": "heuristic",
+    "latency": {
+      "n_queries": 353.0,
+      "avg_total_ms": 948.3881898016541,
+      "avg_retrieve_ms": 18.598270254968515,
+      "avg_rerank_ms": 929.7899195466861,
+      "total_s": 334.7810309999839
+    }
+  }
+}

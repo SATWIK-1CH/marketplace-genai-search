@@ -1,0 +1,23 @@
+{
+  "name": "hybrid_rerank",
+  "timestamp": "2026-07-16T19:49:00.462026+00:00",
+  "metrics": {
+    "ndcg@10": 0.7275497036624903,
+    "mrr@10": 0.871852376455776,
+    "recall@50": 0.8651481653434527,
+    "map@10": 0.5473805339282036
+  },
+  "extra": {
+    "top_k": 50,
+    "n_queries": 353,
+    "n_judgments": 5007,
+    "qu_backend": null,
+    "latency": {
+      "n_queries": 353.0,
+      "avg_total_ms": 947.1101458924148,
+      "avg_retrieve_ms": 12.49664362605965,
+      "avg_rerank_ms": 934.6135022663581,
+      "total_s": 334.32988150002245
+    }
+  }
+}

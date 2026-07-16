@@ -1,0 +1,16 @@
+{
+  "name": "hybrid_rewrite",
+  "timestamp": "2026-07-16T19:32:55.455793+00:00",
+  "metrics": {
+    "ndcg@10": 0.7206117981428196,
+    "mrr@10": 0.8894610818831781,
+    "recall@50": 0.8814706287829424,
+    "map@10": 0.5385669650906078
+  },
+  "extra": {
+    "top_k": 50,
+    "n_queries": 353,
+    "n_judgments": 5007,
+    "qu_backend": "heuristic"
+  }
+}

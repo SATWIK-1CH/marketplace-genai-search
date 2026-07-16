@@ -1,0 +1,42 @@
+# Data & artifacts (large / regenerated)
+data/raw/
+data/processed/
+data/indexes/
+*.parquet
+*.faiss
+*.npy
+*.pkl
+*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Results caches / logs
+*.log
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+hf_cache/
+sentence_transformers/
+
+# Secrets
+secrets.json
+credentials.json
